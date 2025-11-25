@@ -1,0 +1,5 @@
+programa ExprTest;
+inicio
+1 + 2 * 3;
+(4 + 6) / 5;
+fin;
