@@ -41,15 +41,16 @@ void generarOperacion(); // prototipo
 %token PROGRAMA VARS FUNCS INICIO FIN
 %token ENTERO FLOTANTE CADENA NULO
 %token SI SINO MIENTRAS HAZ ESCRIBE IMPRIME LLAMADA REGRESA
-%token ID CTE_ENT CTE_FLOT CTE_STR
+%token <sval> ID
+%token <ival> CTE_ENT
+%token <dval> CTE_FLOT
+%token <sval> CTE_STR
 %token ASSIGN
 %token PLUS MINUS MULT DIV
 %token EQ NEQ LT GT LE GE
 %token LPAREN RPAREN LBRACE RBRACE COLON SEMICOLON COMMA
 
-%type <sval> ID type
-%type <ival> CTE_ENT
-%type <dval> CTE_FLOT
+%type <sval> type
 %type <dval> expr
 
 %left PLUS MINUS
@@ -74,7 +75,6 @@ program:
 
 program_body:
       opt_vars opt_funcs INICIO stmt_list
-    | opt_vars INICIO stmt_list
     ;
 
 opt_vars:
@@ -114,31 +114,48 @@ func_list:
     ;
 
 func_decl:
-    ID LPAREN param_list_opt RPAREN COLON type LBRACE stmt_list RBRACE
-    {
-        if (!addFunction($1, $6)) YYABORT;
-
+    ID LPAREN
+    { 
+        currentFunction = string($1); 
+        free($1);
+        // Registrar función INMEDIATAMENTE antes de parsear parámetros
+        if (!addFunction(currentFunction, "entero")) YYABORT;  // retorno por defecto, se actualiza después
+        functionDirectory[currentFunction].startQuad = obtenerProxCuadruplo();
         unordered_map<string, Variable> localTable;
         varStack.push_back(localTable);
-
-        cout << "[FUNC] Declarada función '" << $1 << "' con retorno " << $6 << ".\n";
-
+    }
+    param_list_opt RPAREN COLON type
+    {
+        // Actualizar el tipo de retorno
+        functionDirectory[currentFunction].returnType = $7;
+        cout << "[FUNC] Declarada función '" << currentFunction
+             << "' con retorno " << $7 << ".\n";
+        free($7);
+    }
+    LBRACE opt_func_vars stmt_list RBRACE
+    {
+        generarCuadruplo("ENDPROC", "-", "-", to_string(functionDirectory[currentFunction].startQuad));
         varStack.pop_back();
-        free($1);
-        free($6);
+        currentFunction = "";
     }
     ;
+
 
 param_list_opt:
       /* vacío */
     | param_list
     ;
 
+opt_func_vars:
+      /* vacío */
+    | VARS var_list
+    ;
+
 param_list:
-      ID COLON type
-        { addParameterToFunction("main", $1, $3); }
-    | param_list COMMA ID COLON type
-        { addParameterToFunction("main", $3, $5); }
+            ID COLON type
+                { addParameterToFunction(currentFunction, $1, $3); free($1); free($3); }
+        | param_list COMMA ID COLON type
+                { addParameterToFunction(currentFunction, $3, $5); free($3); free($5); }
     ;
 
 stmt_list:
@@ -254,13 +271,28 @@ return_stmt:
     ;
 
 func_call_stmt:
-    LLAMADA ID LPAREN arg_list_opt RPAREN SEMICOLON
+    LLAMADA ID
     {
+        string fname = string($2);
+        callNameStack.push(fname);
         if (functionDirectory.find($2) == functionDirectory.end())
             cerr << "Error: función '" << $2 << "' no declarada.\n";
-        else
-            cout << "[OK] Llamada a función '" << $2 << "'.\n";
+        else {
+            generarCuadruplo("ERA", "-", "-", $2);
+            paramCounterStack.push(1);
+        }
         free($2);
+    }
+    LPAREN arg_list_opt RPAREN SEMICOLON
+    {
+        string fname = callNameStack.top(); callNameStack.pop();
+        auto it = functionDirectory.find(fname);
+        if (it != functionDirectory.end()) {
+            int target = it->second.startQuad;
+            generarCuadruplo("GOSUB", "-", "-", to_string(target));
+            if (!paramCounterStack.empty()) paramCounterStack.pop();
+            cout << "[OK] Llamada a función '" << fname << "'.\n";
+        }
     }
     ;
 
@@ -271,7 +303,25 @@ arg_list_opt:
 
 arg_list:
       expr
+      {
+          if (!paramCounterStack.empty()) {
+              string argAddr = pilaOperandos.top(); pilaOperandos.pop();
+              if (!pilaTipos.empty()) pilaTipos.pop();
+              int idx = paramCounterStack.top();
+              generarCuadruplo("PARAM", argAddr, "-", to_string(idx));
+              paramCounterStack.top() = idx + 1;
+          }
+      }
     | arg_list COMMA expr
+      {
+          if (!paramCounterStack.empty()) {
+              string argAddr = pilaOperandos.top(); pilaOperandos.pop();
+              if (!pilaTipos.empty()) pilaTipos.pop();
+              int idx = paramCounterStack.top();
+              generarCuadruplo("PARAM", argAddr, "-", to_string(idx));
+              paramCounterStack.top() = idx + 1;
+          }
+      }
     ;
 
 /* ---------- EXPRESIONES Y OPERADORES ---------- */
@@ -340,10 +390,6 @@ void generarOperacion() {
     pilaOperandos.push(resultado);
     pilaTipos.push(tipo1);  // Simplificado: se podría usar cubo semántico
 }
-
-/* ============================================================
-   MAIN
-   ============================================================ */
 
 int main() {
     cout << "=== Analizador semántico de Patito ===\n";

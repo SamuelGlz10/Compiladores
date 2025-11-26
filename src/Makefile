@@ -19,8 +19,8 @@ patito.tab.c patito.tab.h: $(YFILE)
 lex.yy.c: $(LFILE) patito.tab.h
 	$(FLEX) $(LFILE)
 
-$(TARGET): patito.tab.c lex.yy.c main.cpp tablas.cpp
-	$(CXX) $(CXXFLAGS) -o $(TARGET) patito.tab.c lex.yy.c main.cpp tablas.cpp -lfl
+$(TARGET): patito.tab.c lex.yy.c main.cpp tablas.cpp vm.cpp
+	$(CXX) $(CXXFLAGS) -o $(TARGET) patito.tab.c lex.yy.c main.cpp tablas.cpp vm.cpp
 
 clean:
 	rm -f $(TARGET) patito.tab.c patito.tab.h lex.yy.c *.o

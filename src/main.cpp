@@ -1,4 +1,6 @@
 #include <iostream>
+#include "tablas.hpp"
+#include "vm.hpp"
 
 extern "C" int yyparse(); 
 extern "C" FILE* yyin;
@@ -18,6 +20,10 @@ int main(int argc, char** argv) {
     int res = yyparse();
     if (res == 0) {
         std::cout << "[main] Parse exitoso.\n";
+        // Ejecutar Máquina Virtual sobre los cuadruplos generados
+        VirtualMachine vm;
+        vm.loadCuadruplos(cuadruplos);
+        vm.run();
     } else {
         std::cout << "[main] Errores de parse.\n";
     }

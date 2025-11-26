@@ -180,25 +180,29 @@ enum yysymbol_kind_t
   YYSYMBOL_opt_funcs = 49,                 /* opt_funcs  */
   YYSYMBOL_func_list = 50,                 /* func_list  */
   YYSYMBOL_func_decl = 51,                 /* func_decl  */
-  YYSYMBOL_param_list_opt = 52,            /* param_list_opt  */
-  YYSYMBOL_param_list = 53,                /* param_list  */
-  YYSYMBOL_stmt_list = 54,                 /* stmt_list  */
-  YYSYMBOL_statement = 55,                 /* statement  */
-  YYSYMBOL_expr_stmt = 56,                 /* expr_stmt  */
-  YYSYMBOL_assign_stmt = 57,               /* assign_stmt  */
-  YYSYMBOL_if_stmt = 58,                   /* if_stmt  */
-  YYSYMBOL_59_1 = 59,                      /* $@1  */
-  YYSYMBOL_else_opt = 60,                  /* else_opt  */
-  YYSYMBOL_61_2 = 61,                      /* $@2  */
-  YYSYMBOL_while_stmt = 62,                /* while_stmt  */
-  YYSYMBOL_63_3 = 63,                      /* $@3  */
+  YYSYMBOL_52_1 = 52,                      /* $@1  */
+  YYSYMBOL_53_2 = 53,                      /* $@2  */
+  YYSYMBOL_param_list_opt = 54,            /* param_list_opt  */
+  YYSYMBOL_opt_func_vars = 55,             /* opt_func_vars  */
+  YYSYMBOL_param_list = 56,                /* param_list  */
+  YYSYMBOL_stmt_list = 57,                 /* stmt_list  */
+  YYSYMBOL_statement = 58,                 /* statement  */
+  YYSYMBOL_expr_stmt = 59,                 /* expr_stmt  */
+  YYSYMBOL_assign_stmt = 60,               /* assign_stmt  */
+  YYSYMBOL_if_stmt = 61,                   /* if_stmt  */
+  YYSYMBOL_62_3 = 62,                      /* $@3  */
+  YYSYMBOL_else_opt = 63,                  /* else_opt  */
   YYSYMBOL_64_4 = 64,                      /* $@4  */
-  YYSYMBOL_write_stmt = 65,                /* write_stmt  */
-  YYSYMBOL_return_stmt = 66,               /* return_stmt  */
-  YYSYMBOL_func_call_stmt = 67,            /* func_call_stmt  */
-  YYSYMBOL_arg_list_opt = 68,              /* arg_list_opt  */
-  YYSYMBOL_arg_list = 69,                  /* arg_list  */
-  YYSYMBOL_expr = 70                       /* expr  */
+  YYSYMBOL_while_stmt = 65,                /* while_stmt  */
+  YYSYMBOL_66_5 = 66,                      /* $@5  */
+  YYSYMBOL_67_6 = 67,                      /* $@6  */
+  YYSYMBOL_write_stmt = 68,                /* write_stmt  */
+  YYSYMBOL_return_stmt = 69,               /* return_stmt  */
+  YYSYMBOL_func_call_stmt = 70,            /* func_call_stmt  */
+  YYSYMBOL_71_7 = 71,                      /* $@7  */
+  YYSYMBOL_arg_list_opt = 72,              /* arg_list_opt  */
+  YYSYMBOL_arg_list = 73,                  /* arg_list  */
+  YYSYMBOL_expr = 74                       /* expr  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -526,16 +530,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  4
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   260
+#define YYLAST   254
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  42
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  29
+#define YYNNTS  33
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  63
+#define YYNRULES  67
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  134
+#define YYNSTATES  138
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   296
@@ -588,13 +592,13 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,    66,    66,    76,    77,    80,    82,    86,    87,    91,
-     100,   101,   102,   103,   107,   108,   112,   113,   117,   132,
-     134,   138,   140,   144,   146,   150,   151,   152,   153,   154,
-     155,   156,   160,   165,   183,   182,   196,   202,   201,   219,
-     225,   218,   246,   247,   252,   257,   267,   269,   273,   274,
-     280,   286,   292,   303,   305,   306,   307,   308,   309,   310,
-     311,   312,   313,   314
+       0,    67,    67,    77,    80,    82,    86,    87,    91,   100,
+     101,   102,   103,   107,   108,   112,   113,   118,   128,   117,
+     144,   146,   149,   151,   155,   157,   161,   163,   167,   168,
+     169,   170,   171,   172,   173,   177,   182,   200,   199,   213,
+     219,   218,   236,   242,   235,   263,   264,   269,   275,   274,
+     299,   301,   305,   315,   330,   336,   342,   353,   355,   356,
+     357,   358,   359,   360,   361,   362,   363,   364
 };
 #endif
 
@@ -617,10 +621,11 @@ static const char *const yytname[] =
   "MULT", "DIV", "EQ", "NEQ", "LT", "GT", "LE", "GE", "LPAREN", "RPAREN",
   "LBRACE", "RBRACE", "COLON", "SEMICOLON", "COMMA", "$accept", "program",
   "program_body", "opt_vars", "var_list", "var_decl", "type", "opt_funcs",
-  "func_list", "func_decl", "param_list_opt", "param_list", "stmt_list",
-  "statement", "expr_stmt", "assign_stmt", "if_stmt", "$@1", "else_opt",
-  "$@2", "while_stmt", "$@3", "$@4", "write_stmt", "return_stmt",
-  "func_call_stmt", "arg_list_opt", "arg_list", "expr", YY_NULLPTR
+  "func_list", "func_decl", "$@1", "$@2", "param_list_opt",
+  "opt_func_vars", "param_list", "stmt_list", "statement", "expr_stmt",
+  "assign_stmt", "if_stmt", "$@3", "else_opt", "$@4", "while_stmt", "$@5",
+  "$@6", "write_stmt", "return_stmt", "func_call_stmt", "$@7",
+  "arg_list_opt", "arg_list", "expr", YY_NULLPTR
 };
 
 static const char *
@@ -630,7 +635,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-70)
+#define YYPACT_NINF (-114)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -644,20 +649,20 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-       1,   -13,     8,   -21,   -70,    17,     5,    19,    -3,     6,
-       5,   -70,     9,    38,   -70,    54,    32,   -70,   -70,    33,
-      38,   -70,   122,   -70,   -70,   -70,   -70,   -70,    30,    51,
-     -70,    41,    42,    43,    46,    62,    53,    60,   -70,   -70,
-      53,   -70,   -70,   -70,   -70,   -70,   -70,   -70,   -70,   -16,
-     122,   -70,    47,    49,    48,    53,   -70,    53,    53,    52,
-     -70,   120,    53,   152,    53,    53,    53,    53,    53,    53,
-      53,    53,    53,    53,   -70,    32,    56,    70,   164,    53,
-     176,   188,    53,   -70,   136,   -70,   220,   220,    95,    95,
-     226,   226,   226,   226,   226,   226,   -70,    32,    57,   -70,
-     200,    58,    72,    55,    69,   212,   -70,    84,    32,    93,
-     -70,   -70,   -70,    82,    53,   -70,   -70,   -70,    94,   -70,
-     212,    34,    45,   -70,   -70,    80,    85,   -70,   -70,   -70,
-      96,   -70,    97,   -70
+       0,   -16,     6,   -33,  -114,     9,    -6,    10,    11,   -20,
+      -6,  -114,   -17,    23,    20,    30,  -114,  -114,    13,    23,
+    -114,  -114,  -114,  -114,  -114,  -114,     4,  -114,  -114,   105,
+    -114,    49,    38,    57,    59,    60,    64,   -11,    79,  -114,
+    -114,   -11,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,
+     116,    66,    73,    87,   -11,  -114,   -11,   -11,  -114,  -114,
+     132,   -11,    31,   -11,   -11,   -11,   -11,   -11,   -11,   -11,
+     -11,   -11,   -11,  -114,    30,    81,   110,   164,   -11,   176,
+     188,    96,  -114,   148,  -114,   220,   220,    68,    68,   104,
+     104,   104,   104,   104,   104,  -114,    30,   100,  -114,   200,
+     111,   112,   -11,  -114,  -114,    30,   117,  -114,  -114,  -114,
+     119,   126,   212,   131,  -114,  -114,   133,   113,   -11,   165,
+      33,  -114,  -114,   212,    -6,  -114,   158,    58,    -6,    69,
+    -114,  -114,  -114,  -114,   146,  -114,    94,  -114
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -665,36 +670,38 @@ static const yytype_int16 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       0,     0,     0,     0,     1,     5,     0,     0,     0,     0,
-       6,     7,     0,     0,    23,     0,     0,     8,     2,     0,
-      14,    16,     4,    23,    10,    11,    12,    13,     0,    19,
-      17,     0,     0,     0,     0,     0,     0,    52,    50,    51,
-       0,    24,    25,    26,    27,    28,    29,    30,    31,     0,
-       3,     9,     0,     0,    20,     0,    39,     0,     0,     0,
-      52,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,    32,     0,     0,     0,     0,     0,
-       0,     0,    46,    44,     0,    53,    54,    55,    56,    57,
-      58,    59,    60,    61,    62,    63,    21,     0,     0,    34,
-       0,     0,     0,     0,    47,    48,    33,     0,     0,     0,
-      40,    42,    43,     0,     0,    23,    22,    23,     0,    45,
-      49,     0,     0,    23,    18,    36,     0,    37,    35,    41,
-       0,    23,     0,    38
+       0,     0,     0,     0,     1,     4,     0,     0,    14,     0,
+       5,     6,     0,     0,     0,     0,     7,     2,     0,    13,
+      15,    26,     9,    10,    11,    12,     0,    17,    16,     3,
+       8,    20,     0,     0,     0,     0,     0,     0,    56,    54,
+      55,     0,    27,    28,    29,    30,    31,    32,    33,    34,
+       0,     0,     0,    21,     0,    42,     0,     0,    48,    56,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,    35,     0,     0,     0,     0,     0,     0,
+       0,     0,    47,     0,    57,    58,    59,    60,    61,    62,
+      63,    64,    65,    66,    67,    24,     0,     0,    37,     0,
+       0,     0,    50,    36,    18,     0,     0,    43,    45,    46,
+       0,    51,    52,     0,    25,    26,     0,     0,     0,    22,
+       0,    26,    49,    53,     0,    26,    39,     0,    23,     0,
+      40,    38,    44,    19,     0,    26,     0,    41
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
-     -70,   -70,   -70,   -70,   -70,   127,   -69,   -70,   -70,   135,
-     -70,   -70,   -23,   -70,   -70,   -70,   -70,   -70,   -70,   -70,
-     -70,   -70,   -70,   -70,   -70,   -70,   -70,   -70,   -35
+    -114,  -114,  -114,  -114,    61,   -10,   -59,  -114,  -114,   167,
+    -114,  -114,  -114,  -114,  -114,  -113,  -114,  -114,  -114,  -114,
+    -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,
+    -114,  -114,   -36
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_uint8 yydefgoto[] =
 {
-       0,     2,     7,     8,    10,    11,    28,    15,    20,    21,
-      53,    54,    22,    41,    42,    43,    44,   109,   128,   130,
-      45,    79,   118,    46,    47,    48,   103,   104,    49
+       0,     2,     7,     8,    10,    11,    26,    14,    19,    20,
+      31,   113,    52,   125,    53,    29,    42,    43,    44,    45,
+     106,   131,   134,    46,    78,   116,    47,    48,    49,    81,
+     110,   111,    50
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -702,64 +709,62 @@ static const yytype_uint8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int16 yytable[] =
 {
-      50,    61,    13,    14,     1,    63,    96,     3,     4,    64,
-      65,    66,    67,    68,    69,    70,    71,    72,    73,     5,
-      78,     6,    80,    81,    74,     9,    12,    84,   107,    86,
-      87,    88,    89,    90,    91,    92,    93,    94,    95,   116,
-      24,    25,    26,    27,   100,    16,    31,   105,    32,    18,
-      33,    34,    35,    36,    37,    38,    39,    31,    19,    32,
-      23,    33,    34,    35,    36,    37,    38,    39,    29,    40,
-      51,    52,   124,    60,    38,    39,    55,    56,    57,   120,
-      40,    58,    59,   125,    62,    76,    75,    82,    40,    77,
-      98,   113,   121,   127,   122,    97,   108,    31,   111,    32,
-     126,    33,    34,    35,    36,    37,    38,    39,   132,    31,
-     114,    32,   112,    33,    34,    35,    36,    37,    38,    39,
-      40,   115,   119,   129,    68,    69,    70,    71,    72,    73,
-     117,   123,    40,   131,    31,   133,    32,    17,    33,    34,
-      35,    36,    37,    38,    39,    64,    65,    66,    67,    68,
-      69,    70,    71,    72,    73,    30,     0,    40,     0,     0,
-      83,    64,    65,    66,    67,    68,    69,    70,    71,    72,
-      73,     0,     0,     0,     0,     0,   106,    64,    65,    66,
-      67,    68,    69,    70,    71,    72,    73,     0,    85,    64,
-      65,    66,    67,    68,    69,    70,    71,    72,    73,     0,
-      99,    64,    65,    66,    67,    68,    69,    70,    71,    72,
-      73,     0,   101,    64,    65,    66,    67,    68,    69,    70,
-      71,    72,    73,     0,   102,    64,    65,    66,    67,    68,
-      69,    70,    71,    72,    73,     0,   110,    64,    65,    66,
-      67,    68,    69,    70,    71,    72,    73,    66,    67,    68,
-      69,    70,    71,    72,    73,    -1,    -1,    -1,    -1,    -1,
-      -1
+      16,    60,   120,     1,     3,    62,     4,     5,   127,    59,
+      39,    40,   129,     6,     9,    95,    13,    12,    77,    15,
+      79,    80,   136,    17,    41,    83,    21,    85,    86,    87,
+      88,    89,    90,    91,    92,    93,    94,   104,    22,    23,
+      24,    25,    99,    18,    30,    32,   114,    33,    27,    34,
+      35,    36,    37,    38,    39,    40,    63,    64,    65,    66,
+      67,    68,    69,    70,    71,    72,   112,    84,    41,    51,
+      32,   126,    33,    54,    34,    35,    36,    37,    38,    39,
+      40,    32,   123,    33,    58,    34,    35,    36,    37,    38,
+      39,    40,    55,    41,    56,    57,   132,    67,    68,    69,
+      70,    71,    72,    61,    41,    74,    32,   133,    33,    75,
+      34,    35,    36,    37,    38,    39,    40,    32,    16,    33,
+      96,    34,    35,    36,    37,    38,    39,    40,    76,    41,
+      97,   102,   137,    -1,    -1,    -1,    -1,    -1,    -1,   105,
+      41,    63,    64,    65,    66,    67,    68,    69,    70,    71,
+      72,   108,   109,   122,   115,   117,    73,    63,    64,    65,
+      66,    67,    68,    69,    70,    71,    72,   118,   119,   124,
+     121,   130,    82,    63,    64,    65,    66,    67,    68,    69,
+      70,    71,    72,   135,     0,   128,    28,     0,   103,    63,
+      64,    65,    66,    67,    68,    69,    70,    71,    72,     0,
+      98,    63,    64,    65,    66,    67,    68,    69,    70,    71,
+      72,     0,   100,    63,    64,    65,    66,    67,    68,    69,
+      70,    71,    72,     0,   101,    63,    64,    65,    66,    67,
+      68,    69,    70,    71,    72,     0,   107,    63,    64,    65,
+      66,    67,    68,    69,    70,    71,    72,    65,    66,    67,
+      68,    69,    70,    71,    72
 };
 
 static const yytype_int16 yycheck[] =
 {
-      23,    36,     5,     6,     3,    40,    75,    20,     0,    25,
-      26,    27,    28,    29,    30,    31,    32,    33,    34,    40,
-      55,     4,    57,    58,    40,    20,     7,    62,    97,    64,
-      65,    66,    67,    68,    69,    70,    71,    72,    73,   108,
-       8,     9,    10,    11,    79,    39,    12,    82,    14,    40,
-      16,    17,    18,    19,    20,    21,    22,    12,    20,    14,
-       6,    16,    17,    18,    19,    20,    21,    22,    35,    35,
-      40,    20,    38,    20,    21,    22,    35,    35,    35,   114,
-      35,    35,    20,    38,    24,    36,    39,    35,    35,    41,
-      20,    36,   115,    13,   117,    39,    39,    12,    40,    14,
-     123,    16,    17,    18,    19,    20,    21,    22,   131,    12,
-      41,    14,    40,    16,    17,    18,    19,    20,    21,    22,
-      35,    37,    40,    38,    29,    30,    31,    32,    33,    34,
-      37,    37,    35,    37,    12,    38,    14,    10,    16,    17,
-      18,    19,    20,    21,    22,    25,    26,    27,    28,    29,
-      30,    31,    32,    33,    34,    20,    -1,    35,    -1,    -1,
-      40,    25,    26,    27,    28,    29,    30,    31,    32,    33,
-      34,    -1,    -1,    -1,    -1,    -1,    40,    25,    26,    27,
-      28,    29,    30,    31,    32,    33,    34,    -1,    36,    25,
+      10,    37,   115,     3,    20,    41,     0,    40,   121,    20,
+      21,    22,   125,     4,    20,    74,     5,     7,    54,    39,
+      56,    57,   135,    40,    35,    61,     6,    63,    64,    65,
+      66,    67,    68,    69,    70,    71,    72,    96,     8,     9,
+      10,    11,    78,    20,    40,    12,   105,    14,    35,    16,
+      17,    18,    19,    20,    21,    22,    25,    26,    27,    28,
+      29,    30,    31,    32,    33,    34,   102,    36,    35,    20,
+      12,    38,    14,    35,    16,    17,    18,    19,    20,    21,
+      22,    12,   118,    14,    20,    16,    17,    18,    19,    20,
+      21,    22,    35,    35,    35,    35,    38,    29,    30,    31,
+      32,    33,    34,    24,    35,    39,    12,    38,    14,    36,
+      16,    17,    18,    19,    20,    21,    22,    12,   128,    14,
+      39,    16,    17,    18,    19,    20,    21,    22,    41,    35,
+      20,    35,    38,    29,    30,    31,    32,    33,    34,    39,
+      35,    25,    26,    27,    28,    29,    30,    31,    32,    33,
+      34,    40,    40,    40,    37,    36,    40,    25,    26,    27,
+      28,    29,    30,    31,    32,    33,    34,    41,    37,     4,
+      37,    13,    40,    25,    26,    27,    28,    29,    30,    31,
+      32,    33,    34,    37,    -1,   124,    19,    -1,    40,    25,
       26,    27,    28,    29,    30,    31,    32,    33,    34,    -1,
       36,    25,    26,    27,    28,    29,    30,    31,    32,    33,
       34,    -1,    36,    25,    26,    27,    28,    29,    30,    31,
       32,    33,    34,    -1,    36,    25,    26,    27,    28,    29,
       30,    31,    32,    33,    34,    -1,    36,    25,    26,    27,
       28,    29,    30,    31,    32,    33,    34,    27,    28,    29,
-      30,    31,    32,    33,    34,    29,    30,    31,    32,    33,
-      34
+      30,    31,    32,    33,    34
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -767,43 +772,43 @@ static const yytype_int16 yycheck[] =
 static const yytype_int8 yystos[] =
 {
        0,     3,    43,    20,     0,    40,     4,    44,    45,    20,
-      46,    47,     7,     5,     6,    49,    39,    47,    40,    20,
-      50,    51,    54,     6,     8,     9,    10,    11,    48,    35,
-      51,    12,    14,    16,    17,    18,    19,    20,    21,    22,
-      35,    55,    56,    57,    58,    62,    65,    66,    67,    70,
-      54,    40,    20,    52,    53,    35,    35,    35,    35,    20,
-      20,    70,    24,    70,    25,    26,    27,    28,    29,    30,
-      31,    32,    33,    34,    40,    39,    36,    41,    70,    63,
-      70,    70,    35,    40,    70,    36,    70,    70,    70,    70,
-      70,    70,    70,    70,    70,    70,    48,    39,    20,    36,
-      70,    36,    36,    68,    69,    70,    40,    48,    39,    59,
-      36,    40,    40,    36,    41,    37,    48,    37,    64,    40,
-      70,    54,    54,    37,    38,    38,    54,    13,    60,    38,
-      61,    37,    54,    38
+      46,    47,     7,     5,    49,    39,    47,    40,    20,    50,
+      51,     6,     8,     9,    10,    11,    48,    35,    51,    57,
+      40,    52,    12,    14,    16,    17,    18,    19,    20,    21,
+      22,    35,    58,    59,    60,    61,    65,    68,    69,    70,
+      74,    20,    54,    56,    35,    35,    35,    35,    20,    20,
+      74,    24,    74,    25,    26,    27,    28,    29,    30,    31,
+      32,    33,    34,    40,    39,    36,    41,    74,    66,    74,
+      74,    71,    40,    74,    36,    74,    74,    74,    74,    74,
+      74,    74,    74,    74,    74,    48,    39,    20,    36,    74,
+      36,    36,    35,    40,    48,    39,    62,    36,    40,    40,
+      72,    73,    74,    53,    48,    37,    67,    36,    41,    37,
+      57,    37,    40,    74,     4,    55,    38,    57,    46,    57,
+      13,    63,    38,    38,    64,    37,    57,    38
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    42,    43,    44,    44,    45,    45,    46,    46,    47,
-      48,    48,    48,    48,    49,    49,    50,    50,    51,    52,
-      52,    53,    53,    54,    54,    55,    55,    55,    55,    55,
-      55,    55,    56,    57,    59,    58,    60,    61,    60,    63,
-      64,    62,    65,    65,    66,    67,    68,    68,    69,    69,
-      70,    70,    70,    70,    70,    70,    70,    70,    70,    70,
-      70,    70,    70,    70
+       0,    42,    43,    44,    45,    45,    46,    46,    47,    48,
+      48,    48,    48,    49,    49,    50,    50,    52,    53,    51,
+      54,    54,    55,    55,    56,    56,    57,    57,    58,    58,
+      58,    58,    58,    58,    58,    59,    60,    62,    61,    63,
+      64,    63,    66,    67,    65,    68,    68,    69,    71,    70,
+      72,    72,    73,    73,    74,    74,    74,    74,    74,    74,
+      74,    74,    74,    74,    74,    74,    74,    74
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     6,     4,     3,     0,     2,     1,     2,     4,
-       1,     1,     1,     1,     2,     0,     1,     2,     9,     0,
-       1,     3,     5,     0,     2,     1,     1,     1,     1,     1,
-       1,     1,     2,     4,     0,     9,     0,     0,     5,     0,
-       0,     9,     5,     5,     3,     6,     0,     1,     1,     3,
-       1,     1,     1,     3,     3,     3,     3,     3,     3,     3,
-       3,     3,     3,     3
+       0,     2,     6,     4,     0,     2,     1,     2,     4,     1,
+       1,     1,     1,     2,     0,     1,     2,     0,     0,    12,
+       0,     1,     0,     2,     3,     5,     0,     2,     1,     1,
+       1,     1,     1,     1,     1,     2,     4,     0,     9,     0,
+       0,     5,     0,     0,     9,     5,     5,     3,     0,     7,
+       0,     1,     1,     3,     1,     1,     1,     3,     3,     3,
+       3,     3,     3,     3,     3,     3,     3,     3
 };
 
 
@@ -1267,87 +1272,106 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* program: PROGRAMA ID SEMICOLON program_body FIN SEMICOLON  */
-#line 67 "patito.y"
+#line 68 "patito.y"
     {
         addFunction((yyvsp[-4].sval), "nula");
         cout << "\n[FIN] Programa '" << (yyvsp[-4].sval) << "' analizado correctamente.\n";
         imprimirCuadruplos();
         free((yyvsp[-4].sval));
     }
-#line 1278 "patito.tab.c"
+#line 1283 "patito.tab.c"
     break;
 
-  case 9: /* var_decl: ID COLON type SEMICOLON  */
+  case 8: /* var_decl: ID COLON type SEMICOLON  */
 #line 92 "patito.y"
     {
         if (!addVariable((yyvsp[-3].sval), (yyvsp[-1].sval), "global")) YYABORT;
         free((yyvsp[-3].sval));
         free((yyvsp[-1].sval));
     }
-#line 1288 "patito.tab.c"
+#line 1293 "patito.tab.c"
     break;
 
-  case 10: /* type: ENTERO  */
+  case 9: /* type: ENTERO  */
 #line 100 "patito.y"
                { (yyval.sval) = my_strdup("entero"); }
-#line 1294 "patito.tab.c"
+#line 1299 "patito.tab.c"
     break;
 
-  case 11: /* type: FLOTANTE  */
+  case 10: /* type: FLOTANTE  */
 #line 101 "patito.y"
                { (yyval.sval) = my_strdup("flotante"); }
-#line 1300 "patito.tab.c"
+#line 1305 "patito.tab.c"
     break;
 
-  case 12: /* type: CADENA  */
+  case 11: /* type: CADENA  */
 #line 102 "patito.y"
                { (yyval.sval) = my_strdup("letrero"); }
-#line 1306 "patito.tab.c"
+#line 1311 "patito.tab.c"
     break;
 
-  case 13: /* type: NULO  */
+  case 12: /* type: NULO  */
 #line 103 "patito.y"
                { (yyval.sval) = my_strdup("nula"); }
-#line 1312 "patito.tab.c"
+#line 1317 "patito.tab.c"
     break;
 
-  case 18: /* func_decl: ID LPAREN param_list_opt RPAREN COLON type LBRACE stmt_list RBRACE  */
+  case 17: /* $@1: %empty  */
 #line 118 "patito.y"
-    {
-        if (!addFunction((yyvsp[-8].sval), (yyvsp[-3].sval))) YYABORT;
-
+    { 
+        currentFunction = string((yyvsp[-1].sval)); 
+        free((yyvsp[-1].sval));
+        // Registrar función INMEDIATAMENTE antes de parsear parámetros
+        if (!addFunction(currentFunction, "entero")) YYABORT;  // retorno por defecto, se actualiza después
+        functionDirectory[currentFunction].startQuad = obtenerProxCuadruplo();
         unordered_map<string, Variable> localTable;
         varStack.push_back(localTable);
-
-        cout << "[FUNC] Declarada función '" << (yyvsp[-8].sval) << "' con retorno " << (yyvsp[-3].sval) << ".\n";
-
-        varStack.pop_back();
-        free((yyvsp[-8].sval));
-        free((yyvsp[-3].sval));
     }
-#line 1329 "patito.tab.c"
+#line 1331 "patito.tab.c"
     break;
 
-  case 21: /* param_list: ID COLON type  */
-#line 139 "patito.y"
-        { addParameterToFunction("main", (yyvsp[-2].sval), (yyvsp[0].sval)); }
-#line 1335 "patito.tab.c"
+  case 18: /* $@2: %empty  */
+#line 128 "patito.y"
+    {
+        // Actualizar el tipo de retorno
+        functionDirectory[currentFunction].returnType = (yyvsp[0].sval);
+        cout << "[FUNC] Declarada función '" << currentFunction
+             << "' con retorno " << (yyvsp[0].sval) << ".\n";
+        free((yyvsp[0].sval));
+    }
+#line 1343 "patito.tab.c"
     break;
 
-  case 22: /* param_list: param_list COMMA ID COLON type  */
-#line 141 "patito.y"
-        { addParameterToFunction("main", (yyvsp[-2].sval), (yyvsp[0].sval)); }
-#line 1341 "patito.tab.c"
+  case 19: /* func_decl: ID LPAREN $@1 param_list_opt RPAREN COLON type $@2 LBRACE opt_func_vars stmt_list RBRACE  */
+#line 136 "patito.y"
+    {
+        generarCuadruplo("ENDPROC", "-", "-", to_string(functionDirectory[currentFunction].startQuad));
+        varStack.pop_back();
+        currentFunction = "";
+    }
+#line 1353 "patito.tab.c"
     break;
 
-  case 32: /* expr_stmt: expr SEMICOLON  */
-#line 161 "patito.y"
+  case 24: /* param_list: ID COLON type  */
+#line 156 "patito.y"
+                { addParameterToFunction(currentFunction, (yyvsp[-2].sval), (yyvsp[0].sval)); free((yyvsp[-2].sval)); free((yyvsp[0].sval)); }
+#line 1359 "patito.tab.c"
+    break;
+
+  case 25: /* param_list: param_list COMMA ID COLON type  */
+#line 158 "patito.y"
+                { addParameterToFunction(currentFunction, (yyvsp[-2].sval), (yyvsp[0].sval)); free((yyvsp[-2].sval)); free((yyvsp[0].sval)); }
+#line 1365 "patito.tab.c"
+    break;
+
+  case 35: /* expr_stmt: expr SEMICOLON  */
+#line 178 "patito.y"
     { generarOperacion(); cout << "[OK] Expresión evaluada.\n"; }
-#line 1347 "patito.tab.c"
+#line 1371 "patito.tab.c"
     break;
 
-  case 33: /* assign_stmt: ID ASSIGN expr SEMICOLON  */
-#line 166 "patito.y"
+  case 36: /* assign_stmt: ID ASSIGN expr SEMICOLON  */
+#line 183 "patito.y"
     {
         Variable* v = findVariable((yyvsp[-3].sval));
         if (!v)
@@ -1361,11 +1385,11 @@ yyreduce:
         }
         free((yyvsp[-3].sval));
     }
-#line 1365 "patito.tab.c"
+#line 1389 "patito.tab.c"
     break;
 
-  case 34: /* $@1: %empty  */
-#line 183 "patito.y"
+  case 37: /* $@3: %empty  */
+#line 200 "patito.y"
     {
         // después de evaluar la condición, generar GOTOF y guardar índice
         string cond = pilaOperandos.top(); pilaOperandos.pop();
@@ -1373,27 +1397,27 @@ yyreduce:
         generarCuadruplo("GOTOF", cond, "-", "0");
         saltoStack.push(obtenerProxCuadruplo() - 1);
     }
-#line 1377 "patito.tab.c"
+#line 1401 "patito.tab.c"
     break;
 
-  case 35: /* if_stmt: SI LPAREN expr RPAREN $@1 LBRACE stmt_list RBRACE else_opt  */
-#line 191 "patito.y"
+  case 38: /* if_stmt: SI LPAREN expr RPAREN $@3 LBRACE stmt_list RBRACE else_opt  */
+#line 208 "patito.y"
     { cout << "[OK] Estructura IF analizada.\n"; }
-#line 1383 "patito.tab.c"
+#line 1407 "patito.tab.c"
     break;
 
-  case 36: /* else_opt: %empty  */
-#line 196 "patito.y"
+  case 39: /* else_opt: %empty  */
+#line 213 "patito.y"
     {
         // if no else, parchear el GOTOF con la siguiente posición
         int gotofIndex = saltoStack.top(); saltoStack.pop();
         patchCuadruplo(gotofIndex, to_string(obtenerProxCuadruplo()));
     }
-#line 1393 "patito.tab.c"
+#line 1417 "patito.tab.c"
     break;
 
-  case 37: /* $@2: %empty  */
-#line 202 "patito.y"
+  case 40: /* $@4: %empty  */
+#line 219 "patito.y"
     {
         // si hay else, generar GOTO para saltar el else y parchear GOTOF
         generarCuadruplo("GOTO", "-", "-", "0");
@@ -1402,30 +1426,30 @@ yyreduce:
         patchCuadruplo(gotofIndex, to_string(obtenerProxCuadruplo()));
         saltoStack.push(gotoIndex);
     }
-#line 1406 "patito.tab.c"
+#line 1430 "patito.tab.c"
     break;
 
-  case 38: /* else_opt: SINO $@2 LBRACE stmt_list RBRACE  */
-#line 211 "patito.y"
+  case 41: /* else_opt: SINO $@4 LBRACE stmt_list RBRACE  */
+#line 228 "patito.y"
     {
         int gotoIndex2 = saltoStack.top(); saltoStack.pop();
         patchCuadruplo(gotoIndex2, to_string(obtenerProxCuadruplo()));
     }
-#line 1415 "patito.tab.c"
+#line 1439 "patito.tab.c"
     break;
 
-  case 39: /* $@3: %empty  */
-#line 219 "patito.y"
+  case 42: /* $@5: %empty  */
+#line 236 "patito.y"
     {
         // marcar inicio del loop
         int loopStart = obtenerProxCuadruplo();
         loopStartStack.push(loopStart);
     }
-#line 1425 "patito.tab.c"
+#line 1449 "patito.tab.c"
     break;
 
-  case 40: /* $@4: %empty  */
-#line 225 "patito.y"
+  case 43: /* $@6: %empty  */
+#line 242 "patito.y"
     {
         // evaluar condición y crear GOTOF
         string cond = pilaOperandos.top(); pilaOperandos.pop();
@@ -1433,11 +1457,11 @@ yyreduce:
         generarCuadruplo("GOTOF", cond, "-", "0");
         saltoStack.push(obtenerProxCuadruplo() - 1);
     }
-#line 1437 "patito.tab.c"
+#line 1461 "patito.tab.c"
     break;
 
-  case 41: /* while_stmt: MIENTRAS LPAREN $@3 expr RPAREN $@4 LBRACE stmt_list RBRACE  */
-#line 233 "patito.y"
+  case 44: /* while_stmt: MIENTRAS LPAREN $@5 expr RPAREN $@6 LBRACE stmt_list RBRACE  */
+#line 250 "patito.y"
     {
         int gotofIndex = saltoStack.top(); saltoStack.pop();
         int loopStart = loopStartStack.top(); loopStartStack.pop();
@@ -1447,55 +1471,102 @@ yyreduce:
         patchCuadruplo(gotofIndex, to_string(obtenerProxCuadruplo()));
         cout << "[OK] Estructura WHILE analizada.\n";
     }
-#line 1451 "patito.tab.c"
-    break;
-
-  case 43: /* write_stmt: IMPRIME LPAREN expr RPAREN SEMICOLON  */
-#line 248 "patito.y"
-    { cout << "[OK] Escritura/Impresión.\n"; }
-#line 1457 "patito.tab.c"
-    break;
-
-  case 44: /* return_stmt: REGRESA expr SEMICOLON  */
-#line 253 "patito.y"
-    { cout << "[OK] RETURN procesado.\n"; }
-#line 1463 "patito.tab.c"
-    break;
-
-  case 45: /* func_call_stmt: LLAMADA ID LPAREN arg_list_opt RPAREN SEMICOLON  */
-#line 258 "patito.y"
-    {
-        if (functionDirectory.find((yyvsp[-4].sval)) == functionDirectory.end())
-            cerr << "Error: función '" << (yyvsp[-4].sval) << "' no declarada.\n";
-        else
-            cout << "[OK] Llamada a función '" << (yyvsp[-4].sval) << "'.\n";
-        free((yyvsp[-4].sval));
-    }
 #line 1475 "patito.tab.c"
     break;
 
-  case 50: /* expr: CTE_ENT  */
-#line 281 "patito.y"
+  case 46: /* write_stmt: IMPRIME LPAREN expr RPAREN SEMICOLON  */
+#line 265 "patito.y"
+    { cout << "[OK] Escritura/Impresión.\n"; }
+#line 1481 "patito.tab.c"
+    break;
+
+  case 47: /* return_stmt: REGRESA expr SEMICOLON  */
+#line 270 "patito.y"
+    { cout << "[OK] RETURN procesado.\n"; }
+#line 1487 "patito.tab.c"
+    break;
+
+  case 48: /* $@7: %empty  */
+#line 275 "patito.y"
+    {
+        string fname = string((yyvsp[0].sval));
+        callNameStack.push(fname);
+        if (functionDirectory.find((yyvsp[0].sval)) == functionDirectory.end())
+            cerr << "Error: función '" << (yyvsp[0].sval) << "' no declarada.\n";
+        else {
+            generarCuadruplo("ERA", "-", "-", (yyvsp[0].sval));
+            paramCounterStack.push(1);
+        }
+        free((yyvsp[0].sval));
+    }
+#line 1503 "patito.tab.c"
+    break;
+
+  case 49: /* func_call_stmt: LLAMADA ID $@7 LPAREN arg_list_opt RPAREN SEMICOLON  */
+#line 287 "patito.y"
+    {
+        string fname = callNameStack.top(); callNameStack.pop();
+        auto it = functionDirectory.find(fname);
+        if (it != functionDirectory.end()) {
+            int target = it->second.startQuad;
+            generarCuadruplo("GOSUB", "-", "-", to_string(target));
+            if (!paramCounterStack.empty()) paramCounterStack.pop();
+            cout << "[OK] Llamada a función '" << fname << "'.\n";
+        }
+    }
+#line 1518 "patito.tab.c"
+    break;
+
+  case 52: /* arg_list: expr  */
+#line 306 "patito.y"
+      {
+          if (!paramCounterStack.empty()) {
+              string argAddr = pilaOperandos.top(); pilaOperandos.pop();
+              if (!pilaTipos.empty()) pilaTipos.pop();
+              int idx = paramCounterStack.top();
+              generarCuadruplo("PARAM", argAddr, "-", to_string(idx));
+              paramCounterStack.top() = idx + 1;
+          }
+      }
+#line 1532 "patito.tab.c"
+    break;
+
+  case 53: /* arg_list: arg_list COMMA expr  */
+#line 316 "patito.y"
+      {
+          if (!paramCounterStack.empty()) {
+              string argAddr = pilaOperandos.top(); pilaOperandos.pop();
+              if (!pilaTipos.empty()) pilaTipos.pop();
+              int idx = paramCounterStack.top();
+              generarCuadruplo("PARAM", argAddr, "-", to_string(idx));
+              paramCounterStack.top() = idx + 1;
+          }
+      }
+#line 1546 "patito.tab.c"
+    break;
+
+  case 54: /* expr: CTE_ENT  */
+#line 331 "patito.y"
       {
           int addr = addConstant(to_string((yyvsp[0].ival)), "entero");
           pilaOperandos.push(to_string(addr));
           pilaTipos.push("entero");
       }
-#line 1485 "patito.tab.c"
+#line 1556 "patito.tab.c"
     break;
 
-  case 51: /* expr: CTE_FLOT  */
-#line 287 "patito.y"
+  case 55: /* expr: CTE_FLOT  */
+#line 337 "patito.y"
       {
           int addr = addConstant(to_string((yyvsp[0].dval)), "flotante");
           pilaOperandos.push(to_string(addr));
           pilaTipos.push("flotante");
       }
-#line 1495 "patito.tab.c"
+#line 1566 "patito.tab.c"
     break;
 
-  case 52: /* expr: ID  */
-#line 293 "patito.y"
+  case 56: /* expr: ID  */
+#line 343 "patito.y"
       {
           Variable* v = findVariable((yyvsp[0].sval));
           if (!v)
@@ -1506,77 +1577,77 @@ yyreduce:
           }
           free((yyvsp[0].sval));
       }
-#line 1510 "patito.tab.c"
+#line 1581 "patito.tab.c"
     break;
 
-  case 53: /* expr: LPAREN expr RPAREN  */
-#line 304 "patito.y"
+  case 57: /* expr: LPAREN expr RPAREN  */
+#line 354 "patito.y"
       { /* sin acción extra */ }
-#line 1516 "patito.tab.c"
+#line 1587 "patito.tab.c"
     break;
 
-  case 54: /* expr: expr PLUS expr  */
-#line 305 "patito.y"
+  case 58: /* expr: expr PLUS expr  */
+#line 355 "patito.y"
                        { pilaOperadores.push("+"); generarOperacion(); }
-#line 1522 "patito.tab.c"
+#line 1593 "patito.tab.c"
     break;
 
-  case 55: /* expr: expr MINUS expr  */
-#line 306 "patito.y"
+  case 59: /* expr: expr MINUS expr  */
+#line 356 "patito.y"
                        { pilaOperadores.push("-"); generarOperacion(); }
-#line 1528 "patito.tab.c"
+#line 1599 "patito.tab.c"
     break;
 
-  case 56: /* expr: expr MULT expr  */
-#line 307 "patito.y"
+  case 60: /* expr: expr MULT expr  */
+#line 357 "patito.y"
                        { pilaOperadores.push("*"); generarOperacion(); }
-#line 1534 "patito.tab.c"
+#line 1605 "patito.tab.c"
     break;
 
-  case 57: /* expr: expr DIV expr  */
-#line 308 "patito.y"
+  case 61: /* expr: expr DIV expr  */
+#line 358 "patito.y"
                        { pilaOperadores.push("/"); generarOperacion(); }
-#line 1540 "patito.tab.c"
+#line 1611 "patito.tab.c"
     break;
 
-  case 58: /* expr: expr EQ expr  */
-#line 309 "patito.y"
+  case 62: /* expr: expr EQ expr  */
+#line 359 "patito.y"
                        { pilaOperadores.push("=="); generarOperacion(); }
-#line 1546 "patito.tab.c"
+#line 1617 "patito.tab.c"
     break;
 
-  case 59: /* expr: expr NEQ expr  */
-#line 310 "patito.y"
+  case 63: /* expr: expr NEQ expr  */
+#line 360 "patito.y"
                        { pilaOperadores.push("!="); generarOperacion(); }
-#line 1552 "patito.tab.c"
+#line 1623 "patito.tab.c"
     break;
 
-  case 60: /* expr: expr LT expr  */
-#line 311 "patito.y"
+  case 64: /* expr: expr LT expr  */
+#line 361 "patito.y"
                        { pilaOperadores.push("<"); generarOperacion(); }
-#line 1558 "patito.tab.c"
+#line 1629 "patito.tab.c"
     break;
 
-  case 61: /* expr: expr GT expr  */
-#line 312 "patito.y"
+  case 65: /* expr: expr GT expr  */
+#line 362 "patito.y"
                        { pilaOperadores.push(">"); generarOperacion(); }
-#line 1564 "patito.tab.c"
+#line 1635 "patito.tab.c"
     break;
 
-  case 62: /* expr: expr LE expr  */
-#line 313 "patito.y"
+  case 66: /* expr: expr LE expr  */
+#line 363 "patito.y"
                        { pilaOperadores.push("<="); generarOperacion(); }
-#line 1570 "patito.tab.c"
+#line 1641 "patito.tab.c"
     break;
 
-  case 63: /* expr: expr GE expr  */
-#line 314 "patito.y"
+  case 67: /* expr: expr GE expr  */
+#line 364 "patito.y"
                        { pilaOperadores.push(">="); generarOperacion(); }
-#line 1576 "patito.tab.c"
+#line 1647 "patito.tab.c"
     break;
 
 
-#line 1580 "patito.tab.c"
+#line 1651 "patito.tab.c"
 
       default: break;
     }
@@ -1769,7 +1840,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 317 "patito.y"
+#line 367 "patito.y"
 
 
 /* ============================================================
@@ -1796,10 +1867,6 @@ void generarOperacion() {
     pilaOperandos.push(resultado);
     pilaTipos.push(tipo1);  // Simplificado: se podría usar cubo semántico
 }
-
-/* ============================================================
-   MAIN
-   ============================================================ */
 
 int main() {
     cout << "=== Analizador semántico de Patito ===\n";

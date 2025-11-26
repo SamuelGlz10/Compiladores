@@ -8,6 +8,10 @@ stack<string> pilaOperandos;
 stack<string> pilaTipos;
 vector<Cuadruplo> cuadruplos;
 
+string currentFunction = "";
+stack<int> paramCounterStack;
+stack<string> callNameStack;
+
 int GLOBAL_START = 1000;
 int LOCAL_START = 5000;
 int TEMP_START = 9000;
@@ -60,11 +64,22 @@ bool addVariable(string name, string type, string scope) {
 }
 
 Variable* findVariable(string name) {
+    // Buscar en varStack (globales y locales)
     for (int i = (int)varStack.size() - 1; i >= 0; --i) {
         auto &table = varStack[i];
         auto it = table.find(name);
         if (it != table.end()) {
             return &it->second;
+        }
+    }
+    // Si estamos dentro de una función, buscar en sus parámetros
+    if (!currentFunction.empty()) {
+        auto funcIt = functionDirectory.find(currentFunction);
+        if (funcIt != functionDirectory.end()) {
+            auto paramIt = funcIt->second.varTable.find(name);
+            if (paramIt != funcIt->second.varTable.end()) {
+                return &paramIt->second;
+            }
         }
     }
     return nullptr;

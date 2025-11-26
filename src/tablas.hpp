@@ -21,6 +21,7 @@ struct Function {
     string returnType;
     vector<pair<string, string>> parameters;
     unordered_map<string, Variable> varTable;
+    int startQuad = -1; // índice del primer cuadruplo de la función
 };
 
 struct Cuadruplo {
@@ -40,6 +41,10 @@ extern vector<Cuadruplo> cuadruplos;
 extern unordered_map<string, Function> functionDirectory;
 extern vector<unordered_map<string, Variable>> varStack; 
 
+extern string currentFunction; 
+extern stack<int> paramCounterStack; 
+extern stack<string> callNameStack; 
+
 // Address and memory management
 extern int GLOBAL_START;
 extern int LOCAL_START;
@@ -51,8 +56,8 @@ extern int nextLocalAddr;
 extern int nextTempAddr;
 extern int nextConstAddr;
 
-extern stack<int> saltoStack; // stack for jump/patch indices
-extern stack<int> loopStartStack; // stack for loop starts
+extern stack<int> saltoStack; 
+extern stack<int> loopStartStack;
 extern unordered_map<string,int> constantTable;
 
 bool addFunction(string name, string returnType);
